@@ -1,7 +1,15 @@
 {
-  "name": "Kali",
+  "name": "Kali Linux Full",
   "image": "kalilinux/kali-rolling",
   "overrideCommand": true,
   "remoteUser": "root",
-  "postCreateCommand": "apt update && apt install -y --no-install-recommends net-tools iproute2 iputils-ping nmap"
+  "capAdd": [
+    "NET_RAW",
+    "NET_ADMIN",
+    "SYS_PTRACE"
+  ],
+  "runArgs": [
+    "--privileged"
+  ],
+  "postCreateCommand": "apt update && DEBIAN_FRONTEND=noninteractive apt install -y kali-linux-headless"
 }
