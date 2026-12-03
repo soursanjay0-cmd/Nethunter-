@@ -1,0 +1,7 @@
+{
+  "name": "Kali",
+  "image": "kalilinux/kali-rolling",
+  "overrideCommand": true,
+  "remoteUser": "root",
+  "postCreateCommand": "apt update && apt install -y --no-install-recommends net-tools iproute2 iputils-ping nmap"
+}
